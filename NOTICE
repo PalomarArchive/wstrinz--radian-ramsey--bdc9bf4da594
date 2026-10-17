@@ -1,0 +1,52 @@
+radian-ramsey: the radian nine-gon is Euclidean Ramsey iff e^{i theta} is algebraic
+Copyright (c) 2026 Will Strinz
+
+Licensing
+=========
+
+* Files written for this project are under the MIT License (LICENSE): RadianRamsey/ (apart from
+  the adaptations listed below), Challenge.lean, Solution.lean, comparator.json, tests/,
+  scripts/port_to_modules.py, the Lake files, the GitHub workflows and the documentation.
+
+* OAI/Combinatorics/EuclideanRamsey/*.lean are derived from the Lean sources of "A classification
+  of finite Euclidean Ramsey configurations" (result 172 of the OpenAI math release):
+
+    https://github.com/openai/math, commit fd4aeeb2ee4fc729c18d98444fed42fd0529eeeb
+    lean/OAI/Combinatorics/EuclideanRamsey/<file>.lean -> OAI/Combinatorics/EuclideanRamsey/<file>.lean
+    LICENSE                                            -> LICENSES/Apache-2.0.txt
+
+  They are licensed under the Apache License, Version 2.0 (LICENSES/Apache-2.0.txt). Every one of
+  them was modified, in its header only: each carries a notice at its top saying so, and
+  docs/PORT-LOG.md lists every change. The modifications are a `module` line, `import` turned into
+  `public import`, an `@[expose] public section` line, and the notice itself; no statement, proof
+  or other line was changed. The 35 files are the import closure, within OpenAI's development, of
+  this project's proof: the 28 modules of upstream `Main.lean`'s import closure
+
+    AdicLifting, ColoringCompactness, Congruence, CornerGroup, CorrectionPaths, DerivedFractions,
+    DifferentialSplitting, Discretization, FiniteEuclidean, GramCompletion, Hessian,
+    LatticeMoments, Main, Model, NormalCost, OrbitAveraging, PathFractions, PathSynchronization,
+    PathWords, RationalConvolution, SignedRows, SmoothingKernel, SmoothingMatrix,
+    StencilConvolution, TensorDescent, TensorNecessity, TensorPresentation, UltrafilterStrings
+
+  and seven modules of OpenAI's nine-point and circle development
+
+    CircleExtension, CircleGeometry, CircleInterpolation, CircleSpan, IndependentTensor,
+    NineGeometry, NineLinearObstruction
+
+* Adaptations of OpenAI's code in this project's files (Apache-2.0, attributed in the module
+  headers):
+    - RadianRamsey/Radian.lean mirrors OpenAI's nine-point proof; its two local `Algebra ℚ`
+      instances on ℚ(T, U) (6 lines) and the proof pattern of `coefficientEquiv_tau` follow
+      OpenAI's NineField.lean (`coefficientEquiv_parameter`), at the same commit;
+    - RadianRamsey/RadianAlgebra.lean follows the clear-denominators-and-specialize structure of
+      OpenAI's NineRationalDeterminant.lean, at the same commit.
+
+* `Space`, `Congruent` and `Ramsey` in Challenge.lean and in tests/controls/Controls/*.lean repeat
+  OpenAI's definitions verbatim (Model.lean at the same commit; Apache-2.0).
+
+* scripts/check-lean-sources.py and scripts/verify-comparator.sh are copied unmodified from
+  https://github.com/PalomarRegistry/PalomarTemplate, commit
+  2891de4c48955af824969a263d31b25e7a9a1406 (Apache License, Version 2.0).
+
+* Every other file in this repository that is not listed above as Apache-2.0 (or as an adaptation
+  of Apache-2.0 material) is under the MIT License (LICENSE).

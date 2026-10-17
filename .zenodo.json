@@ -1,0 +1,55 @@
+{
+  "upload_type": "software",
+  "title": "radian-ramsey: the radian nine-gon is Euclidean Ramsey iff e^{i theta} is algebraic (Lean 4)",
+  "version": "1.0.0",
+  "creators": [
+    {
+      "name": "Strinz, Will",
+      "orcid": "0009-0007-7682-8284"
+    }
+  ],
+  "license": "MIT",
+  "description": "<p>A Lean 4 proof of Theorem D: for real theta, the nine points (cos k theta, sin k theta), k = 0, ..., 8, are distinct and not Euclidean Ramsey when tan(theta/2) is transcendental, and, whenever they are distinct, they are Ramsey if and only if cos theta and sin theta are algebraic (that is, iff e^{i theta} is algebraic), iff tan(theta/2) is algebraic. With Lindemann-Weierstrass (by hand, not in Lean), the nine points at 0, 1, ..., 8 radians are not Ramsey. Unlike earlier explicit examples with a transcendental parameter, this is an iff for a whole one-parameter family; nine is the exact threshold, and at theta = e the question becomes whether e^{i e} is algebraic, which appears to be open. The converse uses the theorem that finite spherical sets with algebraic coordinates are Ramsey (prior work of JD-Jones-ASES, Rogerhu12 and atimics; proved again here in Lean). The proof builds on OpenAI's Lean proof of the classification of finite Euclidean Ramsey configurations (openai/math, result 172), and trusts it; the non-Ramsey direction is the argument of their Proposition 7.6 for a single parameter. The result comes from the spherical-ramsey release (doi:10.5281/zenodo.23396387), whose rope AV3 is this proof at Lean v4.34.1; this package is that already-public proof ported to the Lean module system, with no statement or proof line changed apart from a namespace rename, and packaged so that Theorem D can be checked on its own.</p><p><strong>Verification.</strong> Every theorem depends only on the axioms propext, Classical.choice and Quot.sound; the toolchain's lake comparator (Lean v4.35.0-rc2) accepts the proofs against a Mathlib-only statement file with the Lean, NanoDa and con-ron kernels, and refuses five negative controls.</p><p><strong>AI disclosure.</strong> The author, Will Strinz, is the only human contributor. The proofs, the Lean port, the checks and the documentation were produced by AI agents (Claude Opus 5.5 and Claude Sonnet 5.5, Anthropic, in Claude Code) under his direction. No human expert has reviewed this work. See DISCLOSURE.md.</p><p><strong>Licence.</strong> A mixed tree: this project's own files are under the MIT License; the OpenAI Lean files under OAI/, two adaptations of OpenAI's code and two PalomarTemplate scripts under scripts/ are under the Apache License 2.0. NOTICE lists which file is under which licence.</p>",
+  "keywords": [
+    "Euclidean Ramsey theory",
+    "transcendental numbers",
+    "spherical configurations",
+    "Lean 4",
+    "formal verification",
+    "Mathlib"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/openai/math/tree/fd4aeeb2ee4fc729c18d98444fed42fd0529eeeb",
+      "relation": "isDerivedFrom",
+      "resource_type": "software"
+    },
+    {
+      "identifier": "10.5281/zenodo.23396387",
+      "relation": "isDerivedFrom",
+      "resource_type": "software",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.23339523",
+      "relation": "isDerivedFrom",
+      "resource_type": "software",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "https://github.com/JD-Jones-ASES/six-concyclic-lean/tree/0703d7d",
+      "relation": "references",
+      "resource_type": "software"
+    },
+    {
+      "identifier": "https://github.com/Rogerhu12/openai-math-extensions/tree/f8a2bb2",
+      "relation": "references",
+      "resource_type": "software"
+    },
+    {
+      "identifier": "https://github.com/atimics/math2/tree/8ab51fa",
+      "relation": "references",
+      "resource_type": "software"
+    }
+  ]
+}
